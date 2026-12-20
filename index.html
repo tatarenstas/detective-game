@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайна графини Корвинской</title>
+<meta name="claude:search" content="Детективная игра для двоих в готической усадьбе 1894 года: смерть старой графини в ночь, когда она собиралась подписать новое завещание. Один игрок — Сыщик, другой — Компаньон; часть улик видит только один из них, и телефон передают из рук в руки. Игроки осматривают библиотеку, допрашивают аристократов и слуг, обыскивают комнаты, вскрывают секретер и называют убийцу. Тёмная винно-золотая страница с рисованной усадьбой под дождём, в духе классического английского детектива и визуальных новелл.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#150b0f;--bg2:#1f1117;--card:#2a1720;--ink:#efe4d2;--mute:#bba996;--gold:#d2ad62;--gold2:#8a6a33;--blood:#c42f45;--line:rgba(239,228,210,.14);--ok:#9cc58f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(21,11,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--gold);flex:1}
+.brand small{color:var(--mute);font-family:Lora,serif;font-size:13px;margin-left:8px}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--gold2);background:transparent;color:var(--ink);transition:background .2s}
+.btn:hover{background:rgba(210,173,98,.12)}
+.btn.main{background:var(--gold);color:#1c0e12;border-color:var(--gold);font-weight:600}
+.btn.main:hover{background:#e2c27b}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.count{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--blood);color:#fff;font-size:12px;margin-left:6px;padding:0 6px}
+
+/* hero */
+.hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding-block:40px 44px}
+.hero .txt{max-width:540px;background:linear-gradient(90deg,rgba(21,11,15,.86),rgba(21,11,15,.55) 75%,transparent);padding:24px 24px 24px 0;border-radius:4px}
+.kicker{color:var(--gold);font-size:14px;margin:0 0 10px}
+.hero h1{font-size:clamp(44px,7vw,80px);color:var(--gold);font-style:italic;font-weight:500}
+.hero h2{font-size:clamp(24px,3.4vw,32px);margin:6px 0 18px;font-weight:500}
+.hero p{margin:0 0 20px;color:var(--ink)}
+.rain{animation:rain 0.9s linear infinite}
+@keyframes rain{to{transform:translate(-40px,300px)}}
+.flick{animation:flick 4s ease-in-out infinite}
+@keyframes flick{50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.rain,.flick{animation:none}}
+
+/* chapter nav */
+.chap{border-bottom:1px solid var(--line);background:var(--bg2)}
+.chap .row{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.chap button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid transparent;background:none;color:var(--mute)}
+.chap button.on{border-color:var(--gold2);color:var(--gold);background:rgba(210,173,98,.08)}
+.chap button:disabled{opacity:.35;cursor:not-allowed}
+
+main{padding-block:40px 80px}
+.lead{max-width:680px}
+.lead h2{font-size:clamp(34px,5vw,48px);color:var(--gold);margin-bottom:14px}
+.lead p{color:var(--ink)}
+.say{border-left:2px solid var(--blood);padding:4px 0 4px 16px;color:var(--mute);font-style:italic;margin:18px 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.item{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.item:hover{border-color:var(--gold2)}
+.item .ic{height:76px;display:grid;place-items:center;background:rgba(0,0,0,.25);border-radius:6px}
+.item .ic svg{height:64px;width:auto}
+.item h3{font-size:24px}
+.item .st{font-size:13px;color:var(--mute)}
+.item.seen .st{color:var(--ok)}
+.item.lock{opacity:.55}
+
+/* modal */
+.veil{position:fixed;inset:0;background:rgba(8,3,5,.78);z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+.veil.on{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--gold2);border-radius:12px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:28px}
+.sheet h3{font-size:32px;color:var(--gold);margin-bottom:6px}
+.sheet .who{color:var(--mute);font-size:14px;margin-bottom:14px}
+.sheet .obs{margin-top:16px;padding:14px 16px;background:rgba(196,47,69,.1);border:1px solid rgba(196,47,69,.35);border-radius:8px}
+.sheet .obs b{color:#ef8d9b;font-weight:600}
+.sheet .doc{background:#e8dcc3;color:#2b1a12;padding:18px 20px;border-radius:4px;font-style:italic;margin-top:14px;box-shadow:inset 0 0 40px rgba(120,80,30,.35)}
+.sheet .doc .faded{filter:blur(.6px);opacity:.75}
+.sheet .x{float:right;margin:-10px -10px 0 0}
+.sheet p{margin:0 0 12px}
+.portrait{float:right;width:110px;margin:0 0 10px 16px}
+
+/* gate */
+.gate{margin-top:40px;background:linear-gradient(160deg,#2c1520,#1a0d12);border:1px solid var(--gold2);border-radius:12px;padding:clamp(20px,4vw,32px)}
+.gate h3{font-size:30px;color:var(--gold)}
+.gate .q{font-size:19px;margin:10px 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.opt{min-height:48px;padding:12px 16px;text-align:left;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.2)}
+.opt.on{border-color:var(--gold);background:rgba(210,173,98,.14);color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.fb{margin-top:14px;min-height:1.5em}
+.fb.bad{color:#ef8d9b}.fb.good{color:var(--ok)}
+.hint{margin-top:10px;color:var(--mute);font-style:italic}
+.need{margin-top:40px;color:var(--mute);font-style:italic;border:1px dashed var(--line);padding:16px;border-radius:10px}
+input.t{width:100%;max-width:340px;min-height:48px;padding:10px 14px;border-radius:8px;border:1px solid var(--gold2);background:#130a0d;font-size:18px}
+.code{display:flex;gap:8px;margin:14px 0}
+.code input{width:56px;height:64px;text-align:center;font-size:30px;font-family:"Cormorant Garamond",serif;border-radius:8px;border:1px solid var(--gold2);background:#130a0d}
+
+/* prologue */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.rules h3{font-size:26px;color:var(--gold);margin-bottom:10px}
+.rules ol{padding-left:20px;margin:0 0 16px}
+.rules li{margin-bottom:8px}
+.names{display:grid;gap:10px}
+.names label{font-size:14px;color:var(--mute)}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px;margin-top:30px}
+.cast div{text-align:center;font-size:14px;color:var(--mute)}
+.cast b{display:block;color:var(--ink);font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600}
+
+/* notebook */
+.book{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#1b0f14;border-left:1px solid var(--gold2);z-index:50;transform:translateX(100%);transition:transform .3s;overflow:auto;padding:24px}
+.book.on{transform:none}
+.book h3{font-size:30px;color:var(--gold)}
+.book h4{font-family:"Cormorant Garamond",serif;font-size:22px;margin:24px 0 8px;color:var(--gold)}
+.book .e{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.book .e b{display:block;font-weight:600;color:var(--ink)}
+.book .e span{color:var(--mute)}
+.tl{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;font-size:15px}
+.tl .tm{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--gold)}
+.tl .ev{border-left:1px solid var(--gold2);padding:0 0 10px 12px;color:var(--ink)}
+.tl .ev.red{color:#ef8d9b}
+.empty{color:var(--mute);font-style:italic;font-size:15px}
+
+/* final */
+.final{display:grid;gap:28px}
+.final .opts{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.final h4{font-family:"Cormorant Garamond",serif;font-size:24px;margin:0 0 10px;color:var(--ink)}
+.stars{font-size:40px;color:var(--gold);letter-spacing:6px}
+.epi p{max-width:700px}
+.epi h3{font-size:28px;color:var(--gold);margin:30px 0 10px}
+.fates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:16px}
+.fates div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:15px}
+.fates b{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--gold);display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+@media(max-width:600px){.brand small{display:none}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand">Тайна графини Корвинской <small>дело 1894/17</small></div>
+  <button class="btn" id="bookBtn">Записная книжка<span class="count" id="cnt">0</span></button>
+</div></header>
+
+<section class="hero">
+<svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e070b"/><stop offset=".7" stop-color="#3a1a26"/><stop offset="1" stop-color="#4a2430"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#f3e6c6" stop-opacity=".55"/><stop offset="1" stop-color="#f3e6c6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffcf6e" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#e59a3a"/></linearGradient>
+  </defs>
+  <rect width="1200" height="640" fill="url(#sky)"/>
+  <circle cx="930" cy="130" r="150" fill="url(#halo)"/>
+  <circle cx="930" cy="130" r="52" fill="#efe2c4"/>
+  <circle cx="912" cy="118" r="10" fill="#d9c9a6"/><circle cx="945" cy="146" r="7" fill="#d9c9a6"/>
+  <path d="M780 150 q60-30 130-8 q70-26 150 6 q40 4 60 20 H760 q0-12 20-18z" fill="#2b1520" opacity=".85"/>
+  <path d="M0 470 Q200 400 420 440 T820 420 T1200 450 V640 H0z" fill="#3a1d28"/>
+  <path d="M0 520 Q260 470 520 500 T1200 490 V640 H0z" fill="#2a131c"/>
+  <!-- manor -->
+  <g transform="translate(470 220)">
+    <rect x="-150" y="120" width="560" height="200" fill="#1d0e14"/>
+    <polygon points="-170,124 130,40 430,124" fill="#130a0d"/>
+    <rect x="90" y="-10" width="80" height="140" fill="#1a0c11"/>
+    <polygon points="80,-6 130,-90 180,-6" fill="#0f070a"/>
+    <rect x="128" y="-120" width="4" height="34" fill="#0f070a"/>
+    <rect x="-210" y="170" width="90" height="150" fill="#170a10"/>
+    <polygon points="-222,174 -165,120 -108,174" fill="#0f070a"/>
+    <rect x="380" y="160" width="110" height="160" fill="#170a10"/>
+    <polygon points="368,164 435,110 502,164" fill="#0f070a"/>
+    <rect x="40" y="70" width="14" height="40" fill="#0f070a"/><rect x="210" y="66" width="14" height="44" fill="#0f070a"/>
+    <circle cx="130" cy="30" r="16" fill="#e8d7b0" opacity=".9"/>
+    <path d="M130 30 v-10 M130 30 l7 5" stroke="#1a0c11" stroke-width="2.5"/>
+    <g fill="url(#win)">
+      <rect x="-110" y="160" width="26" height="40" rx="13"/><rect x="-40" y="160" width="26" height="40" rx="13" opacity=".15"/>
+      <rect x="30" y="160" width="26" height="40" rx="13" opacity=".15"/><rect x="200" y="160" width="26" height="40" rx="13" opacity=".15"/>
+      <rect x="270" y="160" width="26" height="40" rx="13"/><rect x="340" y="160" width="26" height="40" rx="13" opacity=".15"/>
+      <rect x="-110" y="240" width="26" height="44" rx="2" opacity=".15"/><rect x="-40" y="240" width="26" height="44" rx="2" opacity=".15"/>
+      <rect x="30" y="240" width="26" height="44" rx="2" opacity=".15"/><rect x="270" y="240" width="26" height="44" rx="2" opacity=".15"/>
+      <rect x="410" y="200" width="22" height="36" rx="11" opacity=".15"/><rect x="450" y="200" width="22" height="36" rx="11"/>
+      <rect x="-190" y="200" width="22" height="36" rx="11" opacity=".15"/>
+    </g>
+    <circle class="flick" cx="-97" cy="182" r="50" fill="url(#glow)"/>
+    <circle class="flick" cx="283" cy="182" r="46" fill="url(#glow)"/>
+    <!-- library window: the one that matters -->
+    <rect x="200" y="236" width="40" height="56" rx="2" fill="#ffd27a"/>
+    <circle class="flick" cx="220" cy="264" r="70" fill="url(#glow)"/>
+    <rect x="208" y="236" width="2" height="56" fill="#1d0e14"/><rect x="200" y="262" width="40" height="2" fill="#1d0e14"/>
+    <path d="M112 320 v-42 q18-24 36 0 v42z" fill="#0f070a"/>
+  </g>
+  <!-- dead tree -->
+  <path d="M150 640 C160 520 150 460 170 400 C150 370 110 350 80 330 M168 410 C200 370 230 360 260 320 M162 470 C130 440 100 440 60 420 M240 335 C250 310 270 300 290 290 M110 345 C100 320 90 300 70 285" stroke="#0b0508" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M150 640 C160 520 150 460 170 400" stroke="#0b0508" stroke-width="26" fill="none"/>
+  <!-- crows -->
+  <g fill="#0b0508">
+    <path d="M700 110 q14-12 26 0 q12-12 26 0 q-13-4 -26 6 q-13-10 -26-6z"/>
+    <path d="M760 160 q10-8 18 0 q8-8 18 0 q-9-3 -18 4 q-9-7 -18-4z"/>
+    <path d="M250 300 q6 -6 14 -4 l4 -6 2 7 q8 4 4 10 h-22z"/>
+  </g>
+  <!-- fence -->
+  <g fill="#0b0508">
+    <rect x="0" y="590" width="1200" height="6"/>
+    <path d="M0 640V576l6-10 6 10V640zM40 640V576l6-10 6 10V640zM80 640V576l6-10 6 10V640zM120 640V576l6-10 6 10V640zM960 640V576l6-10 6 10V640zM1000 640V576l6-10 6 10V640zM1040 640V576l6-10 6 10V640zM1080 640V576l6-10 6 10V640zM1120 640V576l6-10 6 10V640zM1160 640V576l6-10 6 10V640z"/>
+  </g>
+  <g class="rain" stroke="#c9b6c0" stroke-opacity=".22" stroke-width="1.4">
+    <path id="drops" d="M40 -300l-12 36M140 -260l-12 36M240 -320l-12 36M340 -240l-12 36M440 -300l-12 36M540 -270l-12 36M640 -330l-12 36M740 -250l-12 36M840 -310l-12 36M940 -280l-12 36M1040 -240l-12 36M1140 -300l-12 36M1240 -270l-12 36M90 -120l-12 36M190 -60l-12 36M290 -140l-12 36M390 -80l-12 36M490 -150l-12 36M590 -90l-12 36M690 -40l-12 36M790 -130l-12 36M890 -70l-12 36M990 -150l-12 36M1090 -90l-12 36M1190 -40l-12 36"/>
+    <use href="#drops" y="300"/><use href="#drops" y="600"/><use href="#drops" y="900"/>
+  </g>
+</svg>
+<div class="wrap"><div class="txt">
+  <p class="kicker">Губерния, октябрь 1894 года · детектив для двоих</p>
+  <h1>Тайна графини Корвинской</h1>
+  <h2>Завещание при свечах</h2>
+  <p>В ночь своего семидесятипятилетия старая графиня обещала подписать новое завещание — ровно в полночь. До полуночи она не дожила.</p>
+  <button class="btn main" id="heroGo">Открыть дело</button>
+</div></div>
+</section>
+
+<nav class="chap"><div class="wrap row" id="chap"></div></nav>
+<main class="wrap" id="view"></main>
+
+<footer><div class="wrap"><span>Все лица и события вымышлены. Прогресс сохраняется в этом браузере.</span><button class="btn" id="reset">Начать дело заново</button></div></footer>
+
+<div class="veil" id="veil"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<aside class="book" id="book" aria-label="Записная книжка">
+  <button class="btn x" id="bookClose" style="float:right">Закрыть</button>
+  <h3>Записная книжка</h3>
+  <div id="bookBody"></div>
+</aside>
+
+<script>
+{
+/* ---------- icons ---------- */
+const I={
+clock:'<svg viewBox="0 0 60 70"><rect x="12" y="6" width="36" height="58" rx="4" fill="#5a3420"/><rect x="16" y="10" width="28" height="50" rx="2" fill="#3a2015"/><circle cx="30" cy="26" r="12" fill="#efe2c4"/><path d="M30 26V17M30 26l6 6" stroke="#2b1a12" stroke-width="2"/><path d="M22 40l16 8M30 40v14" stroke="#d2ad62" stroke-width="2"/><circle cx="30" cy="54" r="4" fill="#d2ad62"/></svg>',
+milk:'<svg viewBox="0 0 70 60"><ellipse cx="35" cy="50" rx="30" ry="6" fill="#d9cdb4"/><path d="M14 22h40l-4 24H18z" fill="#efe4d2"/><path d="M54 26q12 2 4 14l-6 2" stroke="#efe4d2" stroke-width="4" fill="none"/><ellipse cx="34" cy="22" rx="20" ry="4" fill="#fff8ea"/><path d="M20 22q6 3 12 0t12 0" stroke="#e3d3b2" fill="none"/></svg>',
+bottle:'<svg viewBox="0 0 50 70"><rect x="19" y="4" width="12" height="10" rx="2" fill="#5a3420"/><path d="M17 14h16v8l8 10v30q0 4-4 4H13q-4 0-4-4V32l8-10z" fill="#5b6f63" opacity=".85"/><rect x="13" y="38" width="24" height="16" fill="#e8dcc3"/><path d="M16 44h18M16 49h12" stroke="#8a6a33"/></svg>',
+cat:'<svg viewBox="0 0 70 60"><ellipse cx="38" cy="44" rx="22" ry="12" fill="#2b1a1f"/><circle cx="18" cy="32" r="12" fill="#2b1a1f"/><path d="M8 26l2-14 8 9zM20 21l8-8 0 14z" fill="#2b1a1f"/><circle cx="14" cy="31" r="2" fill="#d2ad62"/><circle cx="22" cy="31" r="2" fill="#d2ad62"/><path d="M58 44q10-4 6-16" stroke="#2b1a1f" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+wine:'<svg viewBox="0 0 50 70"><path d="M12 6h26q2 22-13 28Q10 28 12 6z" fill="#efe4d2" opacity=".35"/><path d="M13 16h24q-2 14-12 17-10-3-12-17z" fill="#8c2233"/><rect x="24" y="34" width="2" height="22" fill="#efe4d2" opacity=".6"/><ellipse cx="25" cy="60" rx="12" ry="3" fill="#efe4d2" opacity=".6"/></svg>',
+will:'<svg viewBox="0 0 60 70"><path d="M8 6h44v58H8z" fill="#e8dcc3"/><path d="M14 16h32M14 22h32M14 28h28M14 34h32M14 40h20" stroke="#8a6a33"/><path d="M30 52h16" stroke="#2b1a12" stroke-dasharray="2 3"/><circle cx="18" cy="54" r="6" fill="#a3283a"/></svg>',
+spoon:'<svg viewBox="0 0 70 50"><ellipse cx="18" cy="25" rx="13" ry="9" fill="#c9c3b8"/><ellipse cx="18" cy="25" rx="8" ry="5" fill="#efe9de"/><rect x="29" y="22" width="36" height="5" rx="2.5" fill="#c9c3b8"/><circle cx="15" cy="24" r="1.5" fill="#fff"/><circle cx="20" cy="26" r="1.3" fill="#fff"/></svg>',
+door:'<svg viewBox="0 0 50 70"><path d="M8 66V14q17-14 34 0v52z" fill="#3a2015"/><path d="M14 64V18q11-9 22 0v46z" fill="#5a3420"/><circle cx="31" cy="42" r="2.5" fill="#d2ad62"/></svg>',
+bag:'<svg viewBox="0 0 70 60"><path d="M24 16q0-10 11-10t11 10" stroke="#3a2015" stroke-width="4" fill="none"/><path d="M8 20h54l-4 34H12z" fill="#3a2015"/><rect x="8" y="18" width="54" height="8" rx="3" fill="#5a3420"/><rect x="31" y="22" width="8" height="8" fill="#d2ad62"/></svg>',
+desk:'<svg viewBox="0 0 70 60"><rect x="6" y="8" width="58" height="44" fill="#5a3420"/><rect x="12" y="14" width="46" height="14" fill="#3a2015"/><rect x="12" y="32" width="46" height="14" fill="#3a2015"/><circle cx="35" cy="39" r="4" fill="#d2ad62"/><rect x="34" y="38" width="2" height="5" fill="#2b1a12"/></svg>',
+church:'<svg viewBox="0 0 60 70"><path d="M10 66V34l20-14 20 14v32z" fill="#3a2015"/><path d="M24 20V10h12v10" fill="#3a2015"/><circle cx="30" cy="8" r="6" fill="#d2ad62"/><path d="M30 0v4" stroke="#d2ad62" stroke-width="2"/><path d="M25 66V50q5-6 10 0v16z" fill="#ffd27a"/></svg>'
+};
+
+/* ---------- portraits ---------- */
+const P=(c)=>{
+  const hair={f:'<path d="M40 30q-2-22 22-22 22 0 20 26-4-14-20-14t-22 10z" fill="#0b0508"/><circle cx="62" cy="10" r="9" fill="#0b0508"/>',m:'<path d="M42 30q0-20 20-20 20 0 20 18-6-8-20-8t-20 10z" fill="#0b0508"/>'};
+  const acc={
+    hat:'<rect x="44" y="-6" width="36" height="24" fill="#0b0508"/><rect x="36" y="16" width="52" height="5" rx="2" fill="#0b0508"/>',
+    glass:'<circle cx="70" cy="36" r="5" fill="none" stroke="#d2ad62" stroke-width="1.5"/><path d="M75 36h6" stroke="#d2ad62"/>',
+    whisk:'<path d="M48 36q-2 16 6 20" stroke="#0b0508" stroke-width="5" fill="none"/>',
+    chain:'<path d="M48 74q14 16 30 0" stroke="#d2ad62" stroke-width="1.5" fill="none"/>',
+    veil:'<path d="M38 22q24-20 50 0l-4 14q-20-12-42 0z" fill="#0b0508" opacity=".8"/>',
+    pin:'<circle cx="62" cy="92" r="4" fill="#c42f45"/>'
+  };
+  return `<svg viewBox="0 0 124 150"><ellipse cx="62" cy="75" rx="58" ry="72" fill="#d2ad62"/><ellipse cx="62" cy="75" rx="52" ry="66" fill="#3a1d28"/><g transform="translate(0 18)">${hair[c.h]}<path d="M44 36q0-18 18-18t18 18q0 12-4 20l6 6-4 6q-2 10-14 10-18 0-20-24z" fill="#efe4d2"/><path d="M50 76q-30 6-34 40h92q-4-34-34-40z" fill="#0b0508"/>${(c.a||[]).map(k=>acc[k]).join('')}</g></svg>`;
+};
+
+/* ---------- data ---------- */
+const PEOPLE={
+ros:{n:'Ростислав Корвинский',r:'внук графини, 29 лет, наследник по старому завещанию',h:'m',a:['pin'],
+ say:'«После ужина мы с доктором играли в вист в бильярдной — до половины двенадцатого. Потом я вышел в сад, подышать. Вернулся, когда закричала Вера. Да, бабушка грозилась лишить меня наследства, она грозилась этим каждую весну. Я её любил, господа. По-своему.»',
+ pr:'Вы смотрите ему в глаза и молчите, пока он не ломается. «Ладно! Я должен ростовщику три тысячи, срок — завтра. Да, смерть бабушки мне выгодна, я не слепой. Но с половины двенадцатого я стоял в саду с этим кровопийцей в котелке — спросите конюха. И… есть ещё одно. Нет. Это не моя тайна.»',
+ obs:'На безымянном пальце левой руки — светлая полоска незагорелой кожи. Ещё недавно там было кольцо.',t:[['23:30','Ростислав заканчивает вист и уходит в сад']]},
+vera:{n:'Вера Ланская',r:'воспитанница графини, 24 года',h:'f',a:[],
+ say:'«Я живу в этом доме с осени 1879 года — мне было девять, когда бабушка Аглая забрала меня из приюта. В половине двенадцатого я принесла ей тёплое молоко, как каждый вечер. Она сказала: „Поставь, Верочка, потом выпью. И позови Ирэн с каплями“. Без пяти двенадцать я пришла пожелать ей доброй ночи… Она лежала у часов. Я ничего не знала о новом завещании. Клянусь вам.»',
+ pr:'«Хорошо… Я сожгла письмо. От князя. Бабушка запретила нам видеться, а он писал, что женится на мне и без её благословения. Я испугалась, что вы подумаете, будто мы… Но я не трогала её капель. Их всегда подаёт Ирэн, я к ним даже не прикасаюсь.»',
+ obs:'Кончики пальцев испачканы сажей, хотя камин в её комнате не топили со вчерашнего дня.',t:[['23:30','Вера приносит графине молоко'],['23:55','Вера находит графиню у часов']]},
+vel:{n:'Князь Арсений Велецкий',r:'сосед по имению, 33 года, род разорён',h:'m',a:['hat'],
+ say:'«Я уехал в одиннадцать. Графиня дала понять, что мне в этом доме не рады — и что руки её воспитанницы мне не видать. Я не привык упрашивать старух. Больше мне сказать нечего.»',
+ pr:'Князь бледнеет от злости. «Вы забываетесь. …Хорошо. Я не уехал в одиннадцать. Без двадцати двенадцать я стоял под окном Веры, как гимназист, и бросал камешки в стекло. До старухи мне не было дела. Мне было дело только до Веры.»',
+ obs:'Сапоги князя в свежей рыжей глине — такая только на дорожке под окнами восточного крыла, где спальня Веры. Если он уехал в одиннадцать, когда успел?',t:[['23:00','Князь Велецкий, по его словам, уезжает']]},
+doc:{n:'Доктор Фёдор Карлович Штерн',r:'семейный врач, 52 года',h:'m',a:['glass'],
+ say:'«Я осмотрел тело. Зрачки сужены в точку, дыхание остановилось во сне — это морфий, господа, большая доза. И… я обязан сказать. В половине одиннадцатого я оставил саквояж в музыкальном салоне, когда мы перешли играть в бильярдную. Утром… то есть только что я недосчитался одного флакона с раствором морфия.»',
+ pr:'«Саквояж был не заперт, каюсь… Мимо салона ходили все. Но когда около одиннадцати я выходил за мелом для кия, в коридоре прошелестели юбки и пахнуло духами. Фиалка. Наша графиня фиалку не выносила.»',
+ obs:'Руки дрожат, от сюртука тянет эфиром. Он боится не убийцы — он боится, что его карьере конец.',t:[['22:30','Доктор оставляет саквояж в музыкальном салоне']]},
+iren:{n:'Ирэн Дюваль',r:'компаньонка графини, француженка, в доме полгода',h:'f',a:['chain'],
+ say:'«Весь вечер после ужина я была у себя, читала. В 23:35 я дала мадам её капли — валериана с ландышем, двадцать капель на кусочек сахара, как всегда. Флакон почти кончился, и я его сполоснула, чтобы утром наполнить заново. Мадам была в добром расположении духа. Она даже шутила о полуночи.»',
+ pr:'«Мсье, вы грубы. Я сирота, я бедна, мне нечего скрывать, кроме бедности. И Ростислав никогда бы не… — то есть мсье Ростислав Аркадьевич, разумеется.» Она поправляет воротник. От её платка пахнет фиалкой.',
+ obs:'На шее — тонкая золотая цепочка, уходящая под глухой воротник. Когда упоминают Ростислава, Ирэн смотрит не на говорящего, а на него.',t:[['23:35','Ирэн даёт графине вечерние капли']]},
+sav:{n:'Савелий Кузьмич',r:'дворецкий, служит дому сорок лет',h:'m',a:['whisk'],
+ say:'«Ничего не видел-с. В половине двенадцатого запирал серебро. О делах молодого барина говорить не обучен.»',
+ pr:'Старик долго мнёт перчатки. «…Ну извольте. В августе, двенадцатого числа, я возил Ростислава Аркадьевича в Заречье, в церковь. Барин велел молчать. Я и молчал — пока барыня позавчера не спросила напрямую. Не уберёг, выходит.»',
+ obs:'Старик ни разу не назвал ничьего имени. Но пока он говорил о Заречье, Ирэн поднялась и вышла из комнаты.',t:[['12.VIII','Ростислав тайно ездил в церковь в Заречье']]},
+gla:{n:'Глаша',r:'горничная',h:'f',a:['veil'],servant:1,
+ say:'«В одиннадцать я несла бельё мимо музыкального салона и видела мамзель Ирэн у самых дверей — она ещё вздрогнула. А в двадцать минут двенадцатого из библиотеки князь как закричит: „Вы её не получите, слышите? Никогда!“ — и дверью хлопнул. Только наружу он не пошёл, а в сад.»',
+ obs:'Глаша — единственная, кто весь вечер ходил по дому. Её никто не замечает, а она замечает всех.',t:[['23:00','Ирэн у дверей музыкального салона'],['23:20','Князь кричит на графиню в библиотеке']]},
+mit:{n:'Митька',r:'конюх',h:'m',a:[],servant:1,
+ say:'«Молодой барин с полдвенадцатого до без десяти двенадцать в саду с господином в котелке толковали, у беседки. Барин всё просил: „Подождите до весны“. А князь — тот под окнами барышни Веры стоял, камешки кидал. Записку ей в окно, кажись, передал.»',
+ obs:'Господин в котелке — ростовщик из губернского города. Алиби Ростислава на роковые минуты подтверждено.',t:[['23:30','Ростислав в саду с ростовщиком (до 23:50)'],['23:40','Князь передаёт записку в окно Веры']]}
+};
+const MAIN=['ros','vera','vel','doc','iren','sav'];
+
+const SCENE=[
+{id:'clock',n:'Каминные часы',ic:'clock',txt:'Высокие часы в углу библиотеки остановились в <b>23:47</b>. Стекло дверцы треснуло, маятник сорван с крюка. Похоже, графиня, теряя сознание, ухватилась за них, падая.',t:['23:47','Графиня падает — часы останавливаются']},
+{id:'milk',who:'d',n:'Чашка молока',ic:'milk',txt:'Тёплое молоко, принесённое Верой, стоит на столике у кресла. Чашка <b>полная до краёв</b>, молоко остыло и затянулось пенкой. К нему никто не притрагивался.'},
+{id:'bottle',who:'c',n:'Флакон капель',ic:'bottle',txt:'На серебряном подносе — аптечный флакон: «Капли валериановые с ландышем». Он пуст и <b>тщательно вымыт</b>. Ни капли на дне, ни запаха.'},
+{id:'cat',who:'c',n:'Кот Барон',ic:'cat',txt:'Старый кот графини дремлет на подоконнике. Горничные жалуются, что он за версту чует валерьянку и раз в неделю роняет флакон с полки. Сейчас поднос с флаконом стоит у него перед носом — <b>Барону всё равно</b>.'},
+{id:'wine',who:'d',n:'Бокал мадеры',ic:'wine',txt:'Недопитый бокал мадеры. Её разливали за ужином из одного графина всем гостям — пили и доктор, и Вера, и сама Ирэн. Никому не стало дурно.'},
+{id:'will',n:'Новое завещание',ic:'will',txt:'Бумага нотариуса Гольца, <b>не подписанная</b>. «Всё движимое и недвижимое имущество, усадьбу Вороний Яр — воспитаннице моей Вере Ланской. Внуку моему Ростиславу — пятьсот рублей и моё прощение, <b>если он наконец скажет правду</b>».'},
+{id:'spoon',n:'Серебряная ложечка',ic:'spoon',txt:'Маленькая ложечка с налипшими крупинками сахара. Графиня принимала вечерние капли на кусочке сахара — горечь так почти не чувствуется.'}
+];
+
+const ROOMS=[
+{id:'vroom',n:'Комната Веры',ic:'door',sh:'<p>Девичья комната, вышивки, засохшие астры. Вы делите её пополам: один осматривает рукоделие и комод, другой — камин и письменный стол.</p>',
+ d:`<p>В шкатулке для рукоделия, под мотками шёлка, — <b>пустой аптечный флакончик</b> с этикеткой «Sol. Morphini 2%». Он завёрнут в батистовый платок с вышитой монограммой:</p><div class="doc" style="text-align:center;font-size:22px">И. К.</div><p style="margin-top:12px">Платок пахнет фиалкой.</p>`,
+ c:`<p>В остывшем камине — обгоревший клочок бумаги:</p><div class="doc">…не могу больше ждать её благословения. Будьте моей женой, Вера, — с её согласия или без. Ваш навеки, <b>А.</b></div><p style="margin-top:12px">Вот откуда сажа на пальцах Веры. Она сожгла письмо — и, похоже, боялась, что его сочтут мотивом.</p>`},
+{id:'rroom',n:'Комната Ростислава',ic:'door',sh:'<p>Беспорядок, запах табака, пустые бутылки. Один из вас берёт стол и бумаги, другой — платье и карманы.</p>',
+ d:`<p>На столе — квитанция ломбарда: <b>фамильная брошь с сапфирами заложена за 3000 рублей</b>. Рядом письмо ростовщика: «Срок — пятнадцатое октября. Далее — суд».</p><p>Мотив налицо. Но слишком уж он на виду.</p>`,
+ c:`<p>В пальце перчатки, брошенной на кресло, — <b>обручальное кольцо</b>. На внутренней стороне гравировка:</p><div class="doc" style="text-align:center;font-size:20px">И. — 12.VIII.1894</div>`},
+{id:'iroom',n:'Комната Ирэн',ic:'door',sh:'<p>Аккуратно до холодности. Флакон фиалковых духов на туалетном столике. Один берёт тумбочку, другой — бювар с письмами.</p>',
+ d:`<p>В тумбочке — французский молитвенник. Между страницами засушена веточка <b>флёрдоранжа</b>: такие вплетают в венок невесты. Цветок совсем свежий — ему месяца два, не больше.</p>`,
+ c:`<p>На бюваре — неотправленное письмо матери в Лион:</p><div class="doc">Ma chère maman, encore un peu de patience. Bientôt je serai une vraie dame, et personne ne pourra plus me le reprendre.</div><p style="margin-top:12px;color:var(--mute)">Перевод: «Дорогая мама, ещё немного терпения. Скоро я стану настоящей дамой, и никто больше не сможет этого у меня отнять».</p>`},
+{id:'bag',n:'Саквояж доктора',ic:'bag',txt:`<p>Потёртый саквояж всё ещё стоит в музыкальном салоне. В кожаной кассете — шесть гнёзд для флаконов с раствором морфия. <b>Одно пусто.</b></p><p>Замок саквояжа не заперт — открыть его мог любой, кто проходил мимо салона между 22:30 и полуночью.</p>`},
+{id:'desk',n:'Кабинет графини',ic:'desk',lock:1},
+{id:'church',n:'Церковь в Заречье',ic:'church',needs:'desk',txt:`<p>Мост размыт, но до Заречья можно дойти лесом. Сонный дьячок открывает метрическую книгу за 1894 год. Запись о браке от 12 августа. Страницу когда-то залило водой:</p><div class="doc">Жених: Ростислав Аркадьевич Корвинский, 29 л., православного вероисповедания.<br>Невеста: девица <span class="faded">И̶ ░ ░ ░ а &nbsp;Д ░ в ░ ░ ь</span>, 26 л., уроженка г. Лиона, римско-католического вероисповедания.<br>Поручитель со стороны жениха: отставной унтер-офицер Савелий Кузьмин.</div><p style="margin-top:12px">Имя невесты размыто. Но, кажется, вы уже знаете его и без книги.</p>`}
+];
+const DIARY=`<p>Секретер поддаётся с сухим щелчком. Внутри — дневник графини в сафьяновом переплёте. Последние записи:</p><div class="doc"><b>12 октября.</b> Савелий наконец проговорился. Мальчишка тайно обвенчан — в августе, в Заречье. С кем — старик не говорит, бережёт его. Завтра поеду сама.<br><br><b>13 октября.</b> Видела книгу. Боже мой — под моей собственной крышей, каждый вечер подаёт мне капли и улыбается. Ни копейки им. Всё — Верочке. Гольц к завтрашнему вечеру подготовит бумагу. Объявлю в полночь, при всех: пусть посмотрят друг другу в глаза.</div><p style="margin-top:12px">В церкви Заречья должна быть запись о венчании.</p>`;
+
+const GATES={
+1:{type:'one',q:'Через что графиня получила морфий?',o:['Тёплое молоко от Веры','Мадера за ужином','Вечерние капли на сахаре','Именинный торт'],a:2,
+ bad:['Чашка полная, молоко затянуто пенкой — графиня к нему не притронулась.','Мадеру из одного графина пили все гости, и никому не стало дурно.',null,'Торт ели все за ужином, а морфий действует за четверть часа — не за два.'],
+ hints:['Что из стоявшего у кресла графиня выпила, а что — нет?','Почему кот, который чует валерьянку за версту, равнодушен к флакону из-под валерьянки?'],
+ ok:'Флакон вымыли, чтобы смыть остатки морфия, — поэтому Барону и нечего нюхать. Капли графине давала Ирэн в 23:35, а в 23:47 графиня упала. Но не торопитесь: морфий мог оказаться во флаконе и раньше.'},
+2:{type:'many',q:'Кто из гостей солгал вам на допросе? Выберите всех.',o:MAIN,a:['vel','iren'],
+ hints:['Сверьте слова гостей с тем, что видела и слышала горничная Глаша.','Лгут двое. Один — о том, когда уехал. Другая — о том, где была в одиннадцать.'],
+ ok:'Князь не уезжал в одиннадцать: в 23:20 он кричал на графиню, а потом стоял под окном Веры. Ирэн не сидела «весь вечер у себя»: в 23:00 она была у дверей салона, где стоял саквояж доктора. Ложь князя — про любовь. Ложь Ирэн — про морфий.'},
+3:{type:'text',q:'Кто тайная жена Ростислава Корвинского?',ph:'Имя невесты',
+ hints:['Монограмма на платке — «И. К.». Чья фамилия теперь Корвинская?','Невеста из Лиона, ей 26 лет. Кто в этом доме француженка?'],
+ ok:'Ирэн Дюваль — по метрической книге Ирина — с 12 августа носит фамилию Корвинская. Платок с вышитой новой монограммой выдал её с головой.'}
+};
+const LOCKH=['Вера назвала год, когда вошла в этот дом.','«Как читают зеркала» — справа налево.'];
+
+const FINAL={
+who:{q:'Кто убил графиню?',o:MAIN.map(k=>[k,PEOPLE[k].n]),a:'iren'},
+how:{q:'Как?',o:[['milk','Морфий в молоке'],['drops','Морфий в вечерних каплях'],['wine','Яд в мадере'],['inj','Укол из шприца доктора']],a:'drops'},
+why:{q:'Зачем?',o:[['debts','Чтобы покрыть долги перед ростовщиком'],['love','Чтобы графиня не помешала свадьбе'],['heir','Чтобы завещание не успели подписать: по старому всё получит муж'],['rev','Месть за разорённый род']],a:'heir'}
+};
+
+const CH=[['p','Пролог'],[1,'I. Библиотека'],[2,'II. Допросы'],[3,'III. Обыск'],[4,'IV. Обвинение'],[5,'Эпилог']];
+
+/* ---------- state ---------- */
+const KEY='voroniy-yar-v1';
+const fresh=()=>({ch:'p',open:1,seen:{},hints:{},wrong:0,lock:0,picks:{},fin:{},names:['',''],done:0});
+let S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+const notes=()=>{
+  const secret=w=>`Это видел(а) только ${nm(w)}. Спросите — или перечитайте вдвоём.`;
+  const ev=SCENE.filter(x=>S.seen['s_'+x.id]).map(x=>({b:x.n,s:x.who?secret(x.who):x.txt}));
+  const rm=[];
+  ROOMS.forEach(x=>{
+    if(x.sh){['d','c'].forEach(w=>{if(S.seen['r'+w+'_'+x.id])rm.push({b:`${x.n} · искал(а) ${nm(w)}`,s:secret(w)})})}
+    else if(S.seen['r_'+x.id])rm.push({b:x.n,s:x.id==='desk'?'Дневник графини: Ростислав тайно обвенчан в Заречье; графиня собиралась всё объявить в полночь.':x.txt});
+  });
+  const ppl=[];
+  Object.keys(PEOPLE).forEach(k=>{const p=PEOPLE[k];
+    if(S.seen['p_'+k]&&p.servant)ppl.push({b:p.n,s:p.obs});
+    if(S.seen['pd_'+k])ppl.push({b:p.n+': под нажимом',s:secret('d')});
+    if(S.seen['pc_'+k])ppl.push({b:p.n+': наблюдение',s:secret('c')});
+  });
+  const tl=[['22:00','Ужин окончен. Графиня обещает подписать новое завещание в полночь']];
+  SCENE.forEach(x=>{if(x.t&&S.seen['s_'+x.id])tl.push(x.t)});
+  Object.keys(PEOPLE).forEach(k=>{if(S.seen['p_'+k]&&(k!=='sav'||S.seen.pd_sav))tl.push(...PEOPLE[k].t)});
+  tl.push(['23:55','Графиню находят мёртвой']);
+  const ord=t=>t.includes('.')?-1:+t.replace(':','');
+  const uniq=[...new Map(tl.map(x=>[x.join(),x])).values()].sort((a,b)=>ord(a[0])-ord(b[0]));
+  return {ev:[...ev,...rm],ppl,tl:uniq};
+};
+const nm=w=>S.names[w==='d'?0:1]||(w==='d'?'Сыщик':'Компаньон');
+const role=w=>w==='d'?'Сыщик':'Компаньон';
+const strip=h=>h.replace(/<[^>]+>/g,'');
+
+const renderBook=()=>{
+  const n=notes();
+  $('cnt').textContent=n.ev.length+n.ppl.length;
+  const list=a=>a.length?a.map(e=>`<div class="e"><b>${e.b}</b><span>${strip(e.s).slice(0,260)}</span></div>`).join(''):'<p class="empty">Пока пусто.</p>';
+  $('bookBody').innerHTML=`<h4>Хронология ночи</h4><div class="tl">${n.tl.map(([t,e])=>`<div class="tm">${t}</div><div class="ev${/Ирэн|салон/.test(e)&&S.done?' red':''}">${e}</div>`).join('')}</div><h4>Улики</h4>${list(n.ev)}<h4>Наблюдения</h4>${list(n.ppl)}`;
+};
+
+const renderNav=()=>{
+  $('chap').innerHTML=CH.map(([k,l],i)=>`<button data-ch="${k}" class="${S.ch==k?'on':''}" ${i>S.open?'disabled':''}>${l}</button>`).join('');
+};
+
+/* ---------- views ---------- */
+const hintBlock=g=>{
+  const used=S.hints[g]||0,h=g==='lock'?LOCKH:GATES[g].hints;
+  return h.slice(0,used).map(x=>`<p class="hint">Подсказка: ${x}</p>`).join('')+(used<h.length?`<button class="btn" data-hint="${g}">Подсказка (−½ звезды)</button>`:'');
+};
+
+const gateHTML=g=>{
+  const G=GATES[g];
+  if(S.open>g){return `<div class="gate"><h3>Совещание закрыто</h3><p class="fb good">${G.ok}</p><div class="acts"><button class="btn main" data-go="${g+1}">Дальше: ${CH[g+1][1]}</button></div></div>`}
+  let body='';
+  if(G.type==='one')body=`<div class="opts">${G.o.map((o,i)=>`<button class="opt ${S.picks[g]===i?'on':''}" data-pick="${g}" data-v="${i}">${o}</button>`).join('')}</div>`;
+  if(G.type==='many')body=`<div class="opts">${G.o.map(k=>`<button class="opt ${(S.picks[g]||[]).includes(k)?'on':''}" data-multi="${g}" data-v="${k}">${PEOPLE[k].n}</button>`).join('')}</div>`;
+  if(G.type==='text')body=`<input class="t" id="g3in" placeholder="${G.ph}" autocomplete="off" value="${S.picks[3]||''}">`;
+  return `<div class="gate"><h3>Совещание</h3><p class="q">${G.q}</p><p class="say" style="margin-top:0">Отвечайте, только когда договоритесь между собой.</p>${body}<div class="acts"><button class="btn main" data-check="${g}">Проверить</button>${hintBlock(g)}</div><p class="fb" id="fb${g}"></p></div>`;
+};
+
+const V={
+p(){
+  return `<div class="two"><div class="lead">
+  <h2>Ночь четырнадцатого октября</h2>
+  <p>Губерния тонет в дождях. В усадьбе Вороний Яр старая графиня <b>Аглая Петровна Корвинская</b> празднует семьдесят пятый день рождения. За ужином она постучала ножом о бокал и объявила, что ровно в полночь, при всех, подпишет новое завещание.</p>
+  <p class="say">«Кое-кто в этом доме очень удивится. А кое-кто — наконец скажет правду».</p>
+  <p>В 23:55 воспитанница графини нашла её в библиотеке — на полу, у остановившихся часов. Доктор говорит: морфий.</p>
+  <p>Мост через Ворону размыло, полиция будет только к утру. До рассвета в доме — вы двое. И шестеро тех, у кого были причины.</p>
+  </div>
+  <div class="rules"><h3>Как играть вдвоём</h3><ol>
+  <li>Один из вас — <b>Сыщик</b>: на допросах умеет надавить так, что свидетель проговорится. Другой — <b>Компаньон</b>: молчит и замечает то, чего не видят другие.</li>
+  <li>Часть улик видит только один из вас. Игра попросит передать телефон — второй отворачивается. Честно!</li>
+  <li>Ни одну загадку не решить в одиночку. Рассказывайте друг другу, что нашли, — своими словами.</li>
+  <li>Каждая глава кончается совещанием. Отвечайте, только когда договоритесь.</li>
+  <li>Подсказки есть, но каждая стоит половину звезды в итоговом рейтинге. Как и каждая ошибка.</li>
+  <li>Подозревайте всех. Даже друг друга.</li></ol>
+  <div class="names"><label for="n1">Сыщик — давит на свидетелей</label><input class="t" id="n1" placeholder="Имя" value="${S.names[0]}"><label for="n2">Компаньон — замечает детали</label><input class="t" id="n2" placeholder="Имя" value="${S.names[1]}"></div>
+  <div class="acts"><button class="btn main" data-go="1">Войти в библиотеку</button></div></div></div>
+  <h3 style="font-size:30px;color:var(--gold);margin-top:48px">Кто был в доме той ночью</h3>
+  <div class="cast">${MAIN.map(k=>`<div>${P(PEOPLE[k])}<b>${PEOPLE[k].n}</b>${PEOPLE[k].r}</div>`).join('')}</div>`;
+},
+1(){
+  const n=SCENE.filter(x=>S.seen['s_'+x.id]).length;
+  return `<div class="lead"><h2>Библиотека, без пяти полночь</h2><p>Свечи оплыли. Графиня лежит на ковре у высоких часов, рука всё ещё сжимает обрывок шали. Ничего не трогали — кроме того, что тронул убийца.</p><p class="say">Осмотрите комнату. Некоторые вещи может разглядеть только один из вас — так уж вы встали. Остальное читайте вместе.</p></div>
+  <div class="grid">${SCENE.map(x=>`<button class="item ${S.seen['s_'+x.id]?'seen':''}" data-s="${x.id}"><div class="ic">${I[x.ic]}</div><h3>${x.n}</h3><span class="st">${x.who?(S.seen['s_'+x.id]?'Видел(а) '+nm(x.who):'Только для глаз: '+nm(x.who)):S.seen['s_'+x.id]?'Осмотрено':'Осмотреть'}</span></button>`).join('')}</div>
+  ${n>=5||S.open>1?gateHTML(1):`<p class="need">Осмотрите ещё ${5-n} — и можно совещаться.</p>`}`;
+},
+2(){
+  const n=MAIN.filter(k=>S.seen['p_'+k]).length;
+  const card=k=>`<button class="item ${S.seen['p_'+k]?'seen':''}" data-p="${k}"><div class="ic" style="height:120px">${P(PEOPLE[k]).replace('<svg','<svg style="height:110px"')}</div><h3>${PEOPLE[k].n}</h3><span class="st">${S.seen['p_'+k]?'Допрошен(а)':PEOPLE[k].r}</span></button>`;
+  return `<div class="lead"><h2>Гостиная, первый час ночи</h2><p>Все собраны у камина. Никто не спит. Никто не смотрит друг другу в глаза. Говорите с каждым по очереди. Показания читайте вслух вместе, а потом ${nm('d')} может надавить, а ${nm('c')} — присмотреться. Это каждый видит в одиночку. И не забудьте прислугу: её никто не замечает, а она замечает всех.</p></div>
+  <div class="grid">${MAIN.map(card).join('')}</div>
+  <h3 style="font-size:28px;color:var(--gold);margin-top:40px">Прислуга</h3>
+  <div class="grid">${['gla','mit'].map(card).join('')}</div>
+  ${n>=6||S.open>2?gateHTML(2):`<p class="need">Допросите всех шестерых гостей (осталось ${6-n}), прежде чем совещаться.</p>`}`;
+},
+3(){
+  const card=x=>{
+    const locked=x.needs&&!S.seen['r_'+x.needs];
+    const half=x.sh?['d','c'].filter(w=>S.seen['r'+w+'_'+x.id]).length:0;
+    const st=locked?'Сначала узнайте, куда идти':x.lock&&!S.lock?'Заперт на кодовый замок':x.sh?(half===2?'Обыскано вдвоём':half?'Обыскана половина':'Обыскать вдвоём'):S.seen['r_'+x.id]?'Обыскано':'Обыскать';
+    return `<button class="item ${S.seen['r_'+x.id]&&(!x.sh||half===2)?'seen':''} ${locked?'lock':''}" data-r="${x.id}" ${locked?'disabled':''}><div class="ic">${I[x.ic]}</div><h3>${x.n}</h3><span class="st">${st}</span></button>`;
+  };
+  return `<div class="lead"><h2>Дом спит. Вы — нет</h2><p>Пока хозяева комнат сидят в гостиной, у вас есть час. Обыщите всё. Кабинет графини заперт: на секретере — кодовый замок на четыре цифры.</p></div>
+  <div class="grid">${ROOMS.map(card).join('')}</div>
+  ${S.seen.r_church||S.open>3?gateHTML(3):`<p class="need">Совещание откроется, когда вы найдёте запись в метрической книге.</p>`}`;
+},
+4(){
+  if(S.done)return V[5]();
+  const grp=(k,g)=>`<div><h4>${g.q}</h4><div class="opts">${g.o.map(([v,l])=>`<button class="opt ${S.fin[k]===v?'on':''}" data-fin="${k}" data-v="${v}">${l}</button>`).join('')}</div></div>`;
+  return `<div class="lead"><h2>Рассвет над Вороной</h2><p>Мост чинят. Через час здесь будет становой пристав. Соберите всех в библиотеке и назовите убийцу — так, чтобы он не смог отпереться.</p><p class="say">Решите вместе. Ошибка не смертельна — но будет стоить звезды и чести.</p></div>
+  <div class="gate final">${grp('who',FINAL.who)}${grp('how',FINAL.how)}${grp('why',FINAL.why)}<div class="acts"><button class="btn main" id="accuse">Предъявить обвинение</button></div><p class="fb" id="fbF"></p></div>`;
+},
+5(){
+  const hints=Object.values(S.hints).reduce((a,b)=>a+b,0);
+  const score=Math.max(1,Math.round((5-(hints+S.wrong)*.5)*2)/2);
+  const full='★'.repeat(Math.floor(score))+(score%1?'½':'')+'☆'.repeat(5-Math.ceil(score));
+  const title=score>=5?'Безупречно. Губернский сыск рыдает от зависти.':score>=4?'Блестящая пара сыщиков.':score>=3?'Убийца пойман — пусть и не без помощи.':'Истина восторжествовала. Медленно, но верно.';
+  const nm=S.names.filter(Boolean);
+  const who=nm.length===2?`${nm[0]} и ${nm[1]}`:nm[0]||'Вы двое';
+  return `<div class="epi"><div class="lead"><h2>Это была Ирэн</h2>
+  <p class="stars">${full}</p><p>${title} Подсказок: ${hints}, ошибок: ${S.wrong}.</p></div>
+  <h3>Как всё было</h3>
+  <p>Ирэн Дюваль приехала в Вороний Яр полгода назад — скромная компаньонка из Лиона. Через два месяца она тайно обвенчалась с Ростиславом в Заречье: внук, по уши в долгах и до смерти боявшийся бабки, согласился держать брак в секрете до её кончины. По старому завещанию всё доставалось ему — а значит, и ей.</p>
+  <p>Двенадцатого октября старый Савелий не выдержал расспросов графини. Тринадцатого она сама увидела метрическую книгу — и в тот же вечер велела Гольцу готовить новую бумагу. За ужином Ирэн поняла всё по одной фразе: «кое-кто наконец скажет правду».</p>
+  <p>В одиннадцать она прошла мимо музыкального салона, где стоял незапертый саквояж доктора, и взяла флакон морфия. В 23:35 подала графине её капли — горечь утонула в ландыше и сахаре. Флакон из-под капель она вымыла, а пустой флакончик морфия подложила в шкатулку Веры — наследницы по новому завещанию, у которой мотив был бы очевиден всем. Но завернула его в собственный платок — тот, на котором месяц назад вышила себе новую, тайную монограмму. «И. К.» — Ирина Корвинская.</p>
+  <p>В 23:47 графиня поднялась из кресла, пошатнулась и ухватилась за часы. Подписать она уже не успела.</p>
+  <h3>Что стало с остальными</h3>
+  <div class="fates">
+  <div><b>Ростислав</b>Он не знал. Когда пристав надел на Ирэн наручники, он впервые за много лет заплакал — и сам рассказал всё о венчании. Брошь выкупила Вера.</div>
+  <div><b>Вера</b>Завещание не подписано, но суд признал последнюю волю графини, записанную в дневнике, «нравственным обязательством» семьи. Ростислав отказался от усадьбы в её пользу.</div>
+  <div><b>Князь Велецкий</b>Солгал только из гордости — не хотел признаваться, что полночи простоял под чужим окном. Весной в Заречье была ещё одна свадьба. На этот раз — открытая.</div>
+  <div><b>Доктор Штерн</b>Больше никогда не оставлял саквояж без присмотра. И никогда больше не пил за картами.</div>
+  <div><b>Савелий</b>Попросил расчёт, но Вера не отпустила. «Вы единственный, кто сказал правду, Савелий Кузьмич».</div>
+  <div><b>Кот Барон</b>Получил новый флакон валерьянки — полный. И лично от сыщиков благодарность за содействие следствию.</div>
+  </div>
+  <p class="say" style="margin-top:32px">Дело 1894/17 закрыто. Раскрыли: ${who}.</p>
+  <div class="acts"><button class="btn" data-go="1">Перечитать улики</button></div></div>`;
+}
+};
+
+const render=()=>{
+  renderNav();renderBook();
+  $('view').innerHTML=V[S.ch]();
+  save();
+};
+const go=c=>{S.ch=c;render();document.querySelector('.chap').scrollIntoView({behavior:'smooth'})};
+
+/* ---------- modal ---------- */
+const open=html=>{$('sheet').innerHTML=`<button class="btn x" data-close>Закрыть</button>${html}`;$('veil').classList.add('on');$('sheet').scrollTop=0;$('sheet').querySelector('[data-close]').focus()};
+const close=()=>{$('veil').classList.remove('on');render()};
+
+const showLock=()=>{
+  open(`<h3>Секретер графини</h3><p class="who">Кодовый замок, четыре латунных колёсика</p><p>На крышке, под замком, выцарапано рукой графини:</p><div class="doc">Отопрётся годом, когда в дом вошла моя радость, — прочтённым, как читают зеркала.</div><div class="code">${[0,1,2,3].map(i=>`<input id="c${i}" inputmode="numeric" maxlength="1" aria-label="Цифра ${i+1}">`).join('')}</div><div class="acts"><button class="btn main" id="lockTry">Повернуть ключ</button>${hintBlock('lock')}</div><p class="fb" id="fbL"></p>`);
+  $('c0').focus();
+};
+
+let PEND=null;
+const privSrc=src=>{const [t,id]=src.split(':');
+  if(t==='s'){const x=SCENE.find(y=>y.id===id);return `<div style="float:right;width:90px;margin:0 0 10px 16px">${I[x.ic]}</div><h3>${x.n}</h3><p>${x.txt}</p>`}
+  if(t==='pd'){const p=PEOPLE[id];return `<h3>${p.n}</h3><p class="who">Вы давите</p><p>${p.pr}</p>`}
+  if(t==='pc'){const p=PEOPLE[id];return `<h3>${p.n}</h3><p class="who">Вы молча наблюдаете</p><div class="obs"><b>Вы замечаете.</b> ${p.obs}</div>`}
+  const x=ROOMS.find(y=>y.id===id);return `<h3>${x.n}</h3>${t==='rd'?x.d:x.c}`;};
+const privOpen=(w,key,src)=>{PEND={w,key,html:privSrc(src)};const o=w==='d'?'c':'d';
+  open(`<h3>Только для глаз: ${nm(w)}</h3><p class="who">${role(w)}</p><p>Передайте телефон. ${nm(o)}, отвернись и не подглядывай!</p><div class="acts"><button class="btn main" data-reveal>Я ${nm(w)} — показать</button></div>`)};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(d.ch!==undefined){go(d.ch==='p'?'p':+d.ch);return}
+  if(d.go){go(+d.go);return}
+  if('close' in d){close();return}
+  if(d.reveal!==undefined){const p=PEND;if(!p)return;S.seen[p.key]=1;save();open(`<p class="who">Видит только ${nm(p.w)} · ${role(p.w)}</p>${p.html}<p class="say">Запомни. Потом расскажи напарнику — своими словами.</p>`);$('sheet').querySelector('[data-close]').textContent='Спрятать и вернуть телефон';return}
+  if(d.priv){const [w,key,src]=d.priv.split('|');privOpen(w,key,src);return}
+  if(d.s){const x=SCENE.find(y=>y.id===d.s);if(x.who){privOpen(x.who,'s_'+x.id,'s:'+x.id);return}S.seen['s_'+x.id]=1;open(`<div style="float:right;width:90px;margin:0 0 10px 16px">${I[x.ic]}</div><h3>${x.n}</h3><p class="who">Библиотека</p><p>${x.txt}</p>`);save();return}
+  if(d.p){const p=PEOPLE[d.p];S.seen['p_'+d.p]=1;open(`<div class="portrait">${P(p)}</div><h3>${p.n}</h3><p class="who">${p.r}</p><p>${p.say}</p>${p.servant?`<div class="obs"><b>Вы замечаете.</b> ${p.obs}</div>`:`<div class="acts"><button class="btn main" data-priv="d|pd_${d.p}|pd:${d.p}">Надавить — только ${nm('d')}</button><button class="btn" data-priv="c|pc_${d.p}|pc:${d.p}">Присмотреться — только ${nm('c')}</button></div>`}`);save();return}
+  if(d.r){const x=ROOMS.find(y=>y.id===d.r);
+    if(x.lock&&!S.lock){showLock();return}
+    S.seen['r_'+x.id]=1;
+    if(x.sh){open(`<h3>${x.n}</h3><p class="who">Обыск вдвоём</p>${x.sh}<div class="acts"><button class="btn main" data-priv="d|rd_${x.id}|rd:${x.id}">Ищет ${nm('d')}</button><button class="btn main" data-priv="c|rc_${x.id}|rc:${x.id}">Ищет ${nm('c')}</button></div>`);save();return}
+    open(`<h3>${x.n}</h3><p class="who">Обыск</p>${x.id==='desk'?DIARY:x.txt}`);save();return}
+  if(d.hint){S.hints[d.hint]=(S.hints[d.hint]||0)+1;
+    if(d.hint==='lock'){const v=[0,1,2,3].map(i=>$('c'+i).value);showLock();v.forEach((x,i)=>$('c'+i).value=x);save();return}
+    render();return}
+  if(d.pick){S.picks[d.pick]=+d.v;render();return}
+  if(d.multi){const a=S.picks[d.multi]||[];S.picks[d.multi]=a.includes(d.v)?a.filter(x=>x!==d.v):[...a,d.v];render();return}
+  if(d.fin){S.fin[d.fin]=d.v;render();return}
+  if(d.check){
+    const g=+d.check,G=GATES[g],fb=$('fb'+g);let ok=false,msg='';
+    if(G.type==='one'){if(S.picks[g]===undefined){fb.className='fb bad';fb.textContent='Сначала выберите ответ.';return}ok=S.picks[g]===G.a;msg=G.bad[S.picks[g]]}
+    if(G.type==='many'){const a=[...(S.picks[g]||[])].sort().join();if(!a){fb.className='fb bad';fb.textContent='Отметьте хотя бы одного.';return}ok=a===[...G.a].sort().join();const hit=(S.picks[g]||[]).filter(x=>G.a.includes(x)).length;msg=`Не совсем. Верно отмечено лжецов: ${hit}${(S.picks[g]||[]).length>hit?', но кого-то вы обвинили зря':''}.`}
+    if(G.type==='text'){const v=$('g3in').value.trim();S.picks[3]=v;if(!v)return;ok=/ир[эе]н|ирин|дюв[аa]л|duval|ir[eè]ne/i.test(v);msg='Нет, не она. Посмотрите ещё раз на монограмму платка и на гравировку кольца.'}
+    if(ok){S.open=Math.max(S.open,g+1);render();setTimeout(()=>document.querySelector('.gate')?.scrollIntoView({behavior:'smooth',block:'center'}),50)}
+    else{S.wrong++;save();fb.className='fb bad';fb.textContent=msg+' (−½ звезды)'}
+    return}
+  if(b.id==='lockTry'){
+    const v=[0,1,2,3].map(i=>$('c'+i).value).join('');
+    if(v==='9781'){S.lock=1;S.seen.r_desk=1;open(`<h3>Кабинет графини</h3><p class="who">Секретер открыт</p>${DIARY}`);save()}
+    else{S.wrong++;save();const f=$('fbL');f.className='fb bad';f.textContent='Колёсики не поддаются. (−½ звезды)'}
+    return}
+  if(b.id==='accuse'){
+    const f=$('fbF'),k=['who','how','why'];
+    if(k.some(x=>!S.fin[x])){f.className='fb bad';f.textContent='Ответьте на все три вопроса: кто, как и зачем.';return}
+    const bad=k.filter(x=>S.fin[x]!==FINAL[x].a).length;
+    if(!bad){S.done=1;S.open=5;S.ch=5;render();window.scrollTo({top:document.querySelector('.chap').offsetTop,behavior:'smooth'});return}
+    S.wrong++;save();f.className='fb bad';f.textContent=`${bad===1?'Один ответ из трёх неверен':bad===2?'Два ответа из трёх неверны':'Ни один ответ не сходится'}. Убийца усмехается. (−½ звезды)`;
+    return}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='n1'||t.id==='n2'){S.names[t.id==='n1'?0:1]=t.value;save()}
+  if(/^c[0-3]$/.test(t.id)){t.value=t.value.replace(/\D/g,'').slice(-1);const n=$('c'+(+t.id[1]+1));if(t.value&&n)n.focus()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if($('veil').classList.contains('on'))close();$('book').classList.remove('on')}
+  if(e.key==='Enter'&&e.target.id==='g3in')document.querySelector('[data-check="3"]').click();
+  if(e.key==='Enter'&&/^c[0-3]$/.test(e.target.id))$('lockTry').click();
+});
+$('veil').addEventListener('click',e=>{if(e.target.id==='veil')close()});
+$('bookBtn').onclick=()=>{renderBook();$('book').classList.add('on')};
+$('bookClose').onclick=()=>$('book').classList.remove('on');
+$('heroGo').onclick=()=>go(S.ch);
+let armed=0;
+$('reset').onclick=e=>{if(!armed){armed=1;e.target.textContent='Точно? Нажмите ещё раз';setTimeout(()=>{armed=0;e.target.textContent='Начать дело заново'},3000);return}
+  armed=0;e.target.textContent='Начать дело заново';S=fresh();render();window.scrollTo({top:0,behavior:'smooth'})};
+
+const start=d=>{
+  let s=d&&d.ch!==undefined?d:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  S=Object.assign(fresh(),s||{});
+  render();
+};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
